@@ -18,14 +18,12 @@ package com.epam.digital.data.platform.storage.message;
 
 import com.epam.digital.data.platform.storage.message.config.MessagePayloadCephConfiguration;
 import com.epam.digital.data.platform.storage.message.config.MessagePayloadExternalContextConfiguration;
-import com.epam.digital.data.platform.storage.message.config.MessagePayloadRedisConfiguration;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.context.annotation.Import;
 
 @AutoConfiguration
 @Import({
     MessagePayloadCephConfiguration.class,
-    MessagePayloadRedisConfiguration.class,
     MessagePayloadExternalContextConfiguration.class
 })
 public class MessagePayloadAutoConfiguration {

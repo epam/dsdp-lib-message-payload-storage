@@ -52,6 +52,7 @@ public class ExternalContextMessagePayloadStorageService implements MessagePaylo
     var step = externalContextService.getStep(key, processDefinitionKey, idmService.getClientAccessToken());
 
     return step
+        .map(ApplicationStepInfo.class::cast)
         .map(applicationStepInfo -> new MessagePayloadDto(applicationStepInfo.form().getData()));
   }
 

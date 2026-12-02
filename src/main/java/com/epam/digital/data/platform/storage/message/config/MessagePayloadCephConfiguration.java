@@ -23,7 +23,7 @@ import com.epam.digital.data.platform.storage.message.repository.MessagePayloadR
 import com.epam.digital.data.platform.storage.message.service.MessagePayloadKeyProvider;
 import com.epam.digital.data.platform.storage.message.service.MessagePayloadKeyProviderImpl;
 import com.epam.digital.data.platform.storage.message.service.MessagePayloadStorageServiceImpl;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
@@ -56,12 +56,12 @@ public class MessagePayloadCephConfiguration {
   public MessagePayloadRepository cephMessagePayloadRepository(
       MessagePayloadCephStorageConfiguration configuration,
       CephService cephService,
-      ObjectMapper objectMapper
+      JsonMapper jsonMapper
   ) {
     return CephMessagePayloadRepository.builder()
         .cephBucketName(configuration.getBucket())
         .cephService(cephService)
-        .objectMapper(objectMapper)
+        .jsonMapper(jsonMapper)
         .build();
   }
 

@@ -20,7 +20,7 @@ package com.epam.digital.data.platform.storage.message.service;
 import com.epam.digital.data.platform.integration.ceph.service.CephService;
 import com.epam.digital.data.platform.storage.message.dto.MessagePayloadDto;
 import com.epam.digital.data.platform.storage.message.repository.CephMessagePayloadRepository;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import lombok.SneakyThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -50,7 +50,7 @@ class MessagePayloadStorageServiceImplTest {
   @BeforeEach
   void init() {
     var repository = CephMessagePayloadRepository.builder()
-        .objectMapper(new ObjectMapper())
+        .jsonMapper(JsonMapper.builder().build())
         .cephBucketName(bucketName)
         .cephService(cephService)
         .build();

@@ -19,12 +19,11 @@ package com.epam.digital.data.platform.storage.message.repository;
 
 import com.epam.digital.data.platform.integration.ceph.service.CephService;
 import com.epam.digital.data.platform.storage.message.dto.MessagePayloadDto;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.json.JsonMapper;
 import lombok.Builder;
 import lombok.extern.slf4j.Slf4j;
 
-import java.io.IOException;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -35,7 +34,7 @@ public class CephMessagePayloadRepository implements MessagePayloadRepository {
 
   private final String cephBucketName;
   private final CephService cephService;
-  private final ObjectMapper objectMapper;
+  private final JsonMapper jsonMapper;
 
   @Override
   public void putMessagePayload(String key, MessagePayloadDto messagePayloadDto) {
@@ -55,16 +54,16 @@ public class CephMessagePayloadRepository implements MessagePayloadRepository {
 
   private MessagePayloadDto deserializeMessagePayload(String messagePayload) {
     try {
-      return objectMapper.readValue(messagePayload, MessagePayloadDto.class);
-    } catch (IOException e) {
+      return jsonMapper.readValue(messagePayload, MessagePayloadDto.class);
+    } catch (JacksonException e) {
       throw new IllegalArgumentException("Couldn't deserialize message payload", e);
     }
   }
 
   private String serializeMessagePayload(MessagePayloadDto messagePayloadDto) {
     try {
-      return objectMapper.writeValueAsString(messagePayloadDto);
-    } catch (JsonProcessingException e) {
+      return jsonMapper.writeValueAsString(messagePayloadDto);
+    } catch (JacksonException e) {
       throw new IllegalArgumentException("Couldn't serialize message payload", e);
     }
   }
